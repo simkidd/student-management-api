@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsString, IsInt, Min, IsIn } from 'class-validator';
+import { Gender } from '../../../generated/prisma/enums';
 
 export class CreateStudentDto {
   @ApiProperty({
@@ -23,8 +24,8 @@ export class CreateStudentDto {
 
   @ApiProperty({
     example: 'Male',
-    enum: ['Male', 'Female'],
+    enum: Gender,
   })
-  @IsIn(['Male', 'Female'])
-  gender!: string;
+  @IsIn([Gender.Male, Gender.Female])
+  gender!: Gender;
 }

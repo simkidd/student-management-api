@@ -11,6 +11,7 @@ import { StudentService } from './student.service';
 import { CreateStudentDto } from './dtos/create-student.dto';
 import { UpdateStudentDto } from './dtos/update-student.dto';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import { StudentResponseDto } from './dtos/response.dto';
 
 @ApiTags('Students')
 @Controller('students')
@@ -36,6 +37,7 @@ export class StudentController {
   @ApiResponse({
     status: 200,
     description: 'Students retrieved successfully',
+    type: StudentResponseDto,
   })
   findAll() {
     return this.studentService.getAllStudents();
@@ -48,6 +50,7 @@ export class StudentController {
   @ApiResponse({
     status: 200,
     description: 'Student retrieved successfully',
+    type: StudentResponseDto,
   })
   findOne(@Param('id') id: string) {
     return this.studentService.getStudentById(id);
@@ -60,6 +63,7 @@ export class StudentController {
   @ApiResponse({
     status: 200,
     description: 'Student updated successfully',
+    type: StudentResponseDto,
   })
   update(@Param('id') id: string, @Body() dto: UpdateStudentDto) {
     return this.studentService.updateStudent(id, dto);

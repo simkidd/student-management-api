@@ -13,12 +13,16 @@ datasource db {
 }
 
 model Student {
-  id       String @id @default(uuid())
-  fullName String
-  age      Int
-  class    String
-  gender   String
-
+  id        String   @id @default(uuid())
+  fullName  String
+  age       Int
+  class     String
+  gender    Gender
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+enum Gender {
+  Male
+  Female
 }

@@ -11,6 +11,9 @@ async function bootstrap() {
   });
 
   const configService = app.get(ConfigService);
+  const nodeEnv =
+    configService.get<'development' | 'production'>('NODE_ENV') ??
+    'development';
   const port = parseInt(configService.get<string>('PORT') ?? '5000', 10);
   const apiPath = configService.get<string>('API_PATH') ?? 'api/v1';
 
@@ -37,7 +40,12 @@ async function bootstrap() {
 
   Logger.log(`Swagger: http://localhost:${port}/${apiPath}/docs`, 'Bootstrap');
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(port);
+  Logger.log(
+    `🚀 Application running on http://localhost:${port}/${apiPath}`,
+    'Bootstrap',
+  );
+  Logger.log(`Environment: ${nodeEnv}`, 'Bootstrap');
 }
 
 bootstrap().catch((err) => {
