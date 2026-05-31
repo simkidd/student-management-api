@@ -1,17 +1,38 @@
 # School Management API
 
+## Tech Stack
+
+- NestJS
+- Prisma
+- SQLite
+- Swagger
+
 ## Installation
 
 npm install
 
-## Database Setup
+## Environment Variables
+
+Create a .env file:
+
+DATABASE_URL="file:./database/dev.db"
+
+## Run Migrations
 
 npx prisma migrate dev
 
-## Run
+## Start the Server
 
 npm run dev
 
-## Swagger
+## API Documentation
 
-http://localhost:3000/api/v1/docs
+http://localhost:5000/api/v1/docs
+
+## Endpoints
+
+POST /students
+GET /students
+GET /students/:id
+PATCH /students/:id
+DELETE /students/:id
